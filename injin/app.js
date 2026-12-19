@@ -310,21 +310,29 @@
     for (let it = 0; it < 320; it++) {
       const alpha = 1 - it / 320;
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y; const d2 = dx * dx + dy * dy + 0.01; const f = (2400 / d2) * alpha;
+        const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y; const d2 = dx * dx + dy * dy + 0.01; const f = (150 / d2) * alpha;
         a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
       }
       for (const e of edges) {
-        const a = nodes[e.s], b = nodes[e.t]; const dx = b.x - a.x, dy = b.y - a.y; const d = Math.sqrt(dx * dx + dy * dy) || 1; const f = ((d - 70) / d) * 0.06 * alpha;
+        const a = nodes[e.s], b = nodes[e.t]; const dx = b.x - a.x, dy = b.y - a.y; const d = Math.sqrt(dx * dx + dy * dy) || 1; const f = ((d - 50) / d) * 0.06 * alpha;
         a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
       }
-      for (const n of nodes) { n.vx -= n.x * 0.004 * alpha; n.vy -= n.y * 0.004 * alpha; n.x += Math.max(-30, Math.min(30, n.vx)); n.y += Math.max(-30, Math.min(30, n.vy)); n.vx *= 0.55; n.vy *= 0.55; }
+      for (const n of nodes) { n.vx -= n.x * 0.03 * alpha; n.vy -= n.y * 0.03 * alpha; n.x += Math.max(-30, Math.min(30, n.vx)); n.y += Math.max(-30, Math.min(30, n.vy)); n.vx *= 0.55; n.vy *= 0.55; }
     }
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     const root = document.createElementNS(NS, "g");
     svg.append(root);
     let tx = 0, ty = 0, k = 1;
-    const fit = () => { const r = wrap.getBoundingClientRect(); const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y); const w = Math.max(...xs) - Math.min(...xs) + 120, h = Math.max(...ys) - Math.min(...ys) + 120; k = Math.min(r.width / w, r.height / h, 1.6); tx = r.width / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * k; ty = r.height / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * k; apply(); };
+    const fit = () => {
+      // fit the middle 90% of the nodes, so a few far-flung leaves do not shrink everything else
+      const r = wrap.getBoundingClientRect();
+      const q = (arr, p) => arr[Math.floor(p * (arr.length - 1))];
+      const xs = nodes.map((n) => n.x).sort((a, b) => a - b), ys = nodes.map((n) => n.y).sort((a, b) => a - b);
+      const x0 = q(xs, 0.05), x1 = q(xs, 0.95), y0 = q(ys, 0.05), y1 = q(ys, 0.95);
+      k = Math.max(0.45, Math.min(r.width / (x1 - x0 + 160), r.height / (y1 - y0 + 160), 1.6));
+      tx = r.width / 2 - ((x0 + x1) / 2) * k; ty = r.height / 2 - ((y0 + y1) / 2) * k; apply();
+    };
     const apply = () => root.setAttribute("transform", `translate(${tx},${ty}) scale(${k})`);
     for (const e of edges) {
       const l = document.createElementNS(NS, "line");
