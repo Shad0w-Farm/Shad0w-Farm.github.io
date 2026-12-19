@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Injin console</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span><strong id="brand-title">Injin</strong><small>governed security AI</small></span>
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#/dashboard" data-page="dashboard"><span class="ico">◉</span>Overview</a>
+        <a href="#/findings" data-page="findings"><span class="ico">⚑</span>Findings</a>
+        <a href="#/graph" data-page="graph"><span class="ico">⬡</span>Attack graph</a>
+        <a href="#/assets" data-page="assets"><span class="ico">▤</span>Assets</a>
+        <a href="#/approvals" data-page="approvals"><span class="ico">✋</span>Approvals <b class="pill" id="nav-approvals" hidden></b></a>
+        <a href="#/scans" data-page="scans"><span class="ico">⟳</span>Scans</a>
+        <a href="#/ask" data-page="ask"><span class="ico">✦</span>Ask Injin</a>
+        <a href="#/audit" data-page="audit"><span class="ico">⛓</span>Audit log</a>
+        <a href="#/reports" data-page="reports"><span class="ico">⇩</span>Reports</a>
+        <a href="#/settings" data-page="settings"><span class="ico">⚙</span>Connection</a>
+      </nav>
+      <div class="whoami" id="whoami"></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menu" aria-label="Menu">☰</button>
+        <div class="engagement" id="engagement"></div>
+        <div class="banner" id="demo-banner" hidden>Demo data: a fictional engagement on documentation addresses. Nothing is scanned.</div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="icon-btn close" id="drawer-close" aria-label="Close">✕</button>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
